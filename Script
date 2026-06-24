@@ -1,0 +1,79 @@
+import random
+
+# Account Generation Script by YvozyToast (@epicdestroyer1test)
+
+# ==================================
+# CONFIG
+# ==================================
+
+ACCOUNTS = 100 # set this to the number of accounts you want to generate. 
+
+NUMBEROFWORDS = 2 # 1-2 is reccomended for a believable name. 
+
+# If you are using KEYBOARDMASH then this is the number of letters.
+
+NUMBERSUFFIX = 2, 900 # for the numbers at the end, put 0, 0 if you want no suffix.
+
+NAMES = 1 # 1 = random, 2 = full names and 3 = no names.
+
+CASE = 3 # 1 = lowercase, 2 = uppercase 3 = title case. 
+
+# If you want extremely believable names, please alter the script.
+
+# ==================================
+# LISTING - You can add words here.
+# ==================================
+
+# Items are separated by spaces, not commas and spaces.
+
+alphabet = "a b c d e f g h i j k l m n o p q r s t u v w x y z"
+
+names = "mary john jayden jessica johnny martha maggy michelle sarah McCarthy jerry jonathan alex sam jordan taylor casey riley morgan jamie avery drew blake jesse parker logan rowan dakota skyler quinn hayden reese emerson finley devon chris kyle brian sean ethan lucas noah liam mason elijah james william benjamin henry jack oliver charlie leo max nathanian daniel david michael andrew samuel isaac caleb gabriel sebastian adrian felix victor julian leonardo antonio marco julio carlos diego mateo emilio rafael diego manuel alfred harry george thomas samuel nico zane ryder"
+
+words = "beef mary john food pancake cherry pie tomato sahara desert macncheese water colorful steel wash washed cracking splat slap battled mashed cached caught trapped slapped mapped blue red green yellow orange purple velvet pre pro master ultra mega centered armored strong weak slim shady mike eating soggy waffled baked cooked smoked pork ham sausage cheese cheesy sauce saucy chicken super nuclear ramen noodles noodled lucky american irish british english spanish flexing weakened large medium carbonated cherries north south east west caked tiger lion dragon wolf eagle shadow blaze frost storm thunder venom pixel cyber neon cosmic galaxy orbit vector glitch rocket comet iron gold silver crystal phantom ninja pirate samurai titan ghost hunter savage royal divine cursed broken savage swift silent rapid brutal clever sneaky lucky funky hyper turbo mega ultra alpha omega retro vintage modern atomic digital electric frozen molten burning cracked shattered polished glowing dark bright wild urban rural coastal desert jungle arctic tropical sleepy angry happy lazy speedy sneaky crafty chaotic stable unstable random binary zero one matrix pixelated legendary mythical epic rare common uncommon elite pro gamer hacker coder builder destroyer creator wanderer explorer bat gnat cow cat dog kitty kitten puppy pup fly flying jane joe jonas micheal plant flower flowery junior senior not washere wastaken international blade sword fish golden gold"
+
+
+# ==================================
+# DEFINITIONS AND CONDITIONS
+# ==================================
+
+abcs = alphabet.split()
+
+if NAMES == 1:
+	items = words.split() + names.split()
+elif NAMES == 2:
+	items = names.split()
+elif NAMES == 3:
+	items = words.split()
+
+#print(items + abcs)
+
+def generate():
+	
+	fin = []
+	
+	for _ in range(NUMBEROFWORDS):
+		
+		word = random.choice(items)
+	
+		if CASE == 1:
+			word = word.lower()
+		elif CASE == 2:
+			word = word.upper()
+		elif CASE == 3:
+			word = word.title()
+
+		fin.append(word)
+		
+# ==================================
+# USERNAME AND PASSWORD GENERATION.
+# ==================================
+
+	username = "".join(fin)
+
+	print(username)
+
+# Final Function
+
+for _ in range(ACCOUNTS):
+	generate()
